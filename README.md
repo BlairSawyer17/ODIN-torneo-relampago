@@ -16,7 +16,7 @@ El programa valida los partidos registrados, descarta los resultados incorrectos
 
 | Integrante | Célula | Clan | Responsabilidad |
 |---|---|---|---|
-| Ayder | Odin | Ubuntu | Resultados y validaciones |
+| Ayder Arrieta | Odin | Ubuntu | Resultados y validaciones |
 | Santiago Moreno | Odin | Ubuntu | Equipos y estadísticas |
 | Valentina Ramiraz | Odin | Ubuntu | Reportes y clasificación |
 | Brian Gil | Odin | Ubuntu | Integración, documentación y pruebas generales |
@@ -33,8 +33,8 @@ El programa valida los partidos registrados, descarta los resultados incorrectos
 - Presentación del campeón y de los goleadores del equipo campeón.
 
 [ Estructura del proyecto ]
+Orden de carpetas
 
-```text
 torneo-relampago/
 ├── README.md
 ├── datos.js
@@ -73,6 +73,46 @@ node pruebas/pruebaC.js
 
 Las pruebas deben mostrar exactamente las respuestas esperadas antes de integrar el programa completo.
 
+[ Ejemplo de salida ]
+
+Salida obtenida al ejecutar `node main.js` desde la raíz del proyecto:
+
+TORNEO RELÁMPAGO DEL BARRIO 
+
+--- Partidos ---
+Los Halcones 3 - 1 Rayo Azul → ganó Los Halcones
+Deportivo Barrio 2 - 2 Furia Roja → empate
+Rayo Azul 0 - 0 Furia Roja → empate
+Los Halcones 1 - 1 Deportivo Barrio → empate
+Partido descartado: Los goles no pueden ser negativos
+Deportivo Barrio 4 - 2 Rayo Azul → ganó Deportivo Barrio
+Partido descartado: Un equipo no puede jugar contra sí mismo (Rayo Azul)
+Furia Roja 1 - 3 Los Halcones → ganó Los Halcones
+Partido descartado: Los goles deben ser números enteros
+
+Partidos válidos: 6 | Descartados: 3
+
+--- Tabla de posiciones ---
+1. Los Halcones | PJ 3 | G 2 | E 1 | P 0 | DG +4 | PTS 7
+2. Deportivo Barrio | PJ 3 | G 1 | E 2 | P 0 | DG +2 | PTS 5
+3. Furia Roja | PJ 3 | G 0 | E 2 | P 1 | DG -2 | PTS 2
+4. Rayo Azul | PJ 3 | G 0 | E 1 | P 2 | DG -4 | PTS 1
+
+--- Goles a favor ---
+Los Halcones: ●●●●●●● 7
+Deportivo Barrio: ●●●●●●● 7
+Furia Roja: ●●● 3
+Rayo Azul: ●●● 3
+
+--- Resumen ---
+Campeón: Los Halcones
+Invictos: Los Halcones, Deportivo Barrio
+Total de goles: 20
+Promedio de goles por partido: 3.33
+Goleador: Kevin Mosquera (Deportivo Barrio) con 4 goles
+Goleadores del campeón: Sara Restrepo
+```
+
 [ Estado actual del proyecto ]
 
 La estructura y los cuatro roles del proyecto están implementados. Los módulos de resultados, equipos y reportes están integrados en `main.js`, y las pruebas individuales junto con el programa completo han sido verificadas.
@@ -86,17 +126,3 @@ La estructura y los cuatro roles del proyecto están implementados. Los módulos
 | Valentina | `src/reportes.js` y `pruebas/pruebaC.js` | Tabla ordenada y reportes generales |
 | Brian | `main.js` y `README.md` | Integración, documentación y pruebas finales |
 
-Antes de subir cambios, actualiza la rama y revisa el estado:
-
-```bash
-git pull
-git status
-```
-
-Luego registra y comparte la integración:
-
-```bash
-git add README.md main.js
-git commit -m "Finaliza integración y documentación del torneo"
-git push
-```
